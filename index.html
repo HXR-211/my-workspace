@@ -130,6 +130,7 @@
         .event.geren { background: #e8d0dc; color: #8a5a82; }
         .event.aike { background: #d3dae8; color: #55628c; }
         .event.chaozhou { background: #dbe2cc; color: #5f7043; }
+        .event.baiyun { background: #d9d0e6; color: #66548c; }
         .event.done { filter: saturate(0.45) brightness(1.15); }
         .event.done .event-label { opacity: 0.7; }
         .event.done .event-name { opacity: 0.75; text-decoration: line-through; }
@@ -173,6 +174,7 @@
         .tag-geren { background: #e8d0dc; color: #8a5a82; }
         .tag-aike { background: #d3dae8; color: #55628c; }
         .tag-chaozhou { background: #dbe2cc; color: #5f7043; }
+        .tag-baiyun { background: #d9d0e6; color: #66548c; }
         .empty-table {
             text-align: center; padding: 32px;
             color: #8a8279; font-size: 13px;
@@ -880,7 +882,12 @@ let tasks = [
     { id: 111, name: "完成图纸线下送审", project: "aike", day: 30, month: 10, status: "normal", deadline: "10.30" },
     { id: 112, name: "完成校审", project: "aike", day: 3, month: 11, status: "normal", deadline: "11.03" },
     { id: 113, name: "施工图上线", project: "aike", day: 15, month: 11, status: "normal", deadline: "11.15" },
-    { id: 114, name: "图纸交付", project: "aike", day: 22, month: 11, status: "normal", deadline: "11.22" }
+    { id: 114, name: "图纸交付", project: "aike", day: 22, month: 11, status: "normal", deadline: "11.22" },
+    // 11.30 任务（周一）
+    { id: 115, name: "发电子版变更", project: "sanya", day: 30, month: 11, status: "normal", deadline: "11.30" },
+    { id: 116, name: "总图改意见", project: "aike", day: 30, month: 11, status: "done", deadline: "11.30（已完成）" },
+    { id: 117, name: "总图上线", project: "aike", day: 1, month: 12, status: "normal", deadline: "12.01" },
+    { id: 118, name: "发邮件", project: "baiyun", day: 30, month: 11, status: "done", deadline: "11.30（已完成）" }
 ];
 
 // 状态映射
@@ -953,7 +960,7 @@ function renderCalendar() {
             const event = document.createElement('div');
             const statusInfo = statusMap[task.status] || statusMap.normal;
             event.className = `event ${task.project} ${statusInfo.calendarClass}`;
-            const labelMap = { guangha: '广哈', sanya: '三亚', aike: '艾科', chaozhou: '潮州', geren: '个人' };
+            const labelMap = { guangha: '广哈', sanya: '三亚', aike: '艾科', chaozhou: '潮州', baiyun: '白云公卫', geren: '个人' };
             const label = labelMap[task.project] || '';
             event.innerHTML = `<span class="event-label">${label}</span><span class="event-name">${task.name}</span>`;
             day.appendChild(event);
@@ -969,14 +976,14 @@ function renderTable() {
         tbody.innerHTML = '<tr><td colspan="3" class="empty-table">🎉 所有任务已完成！</td></tr>';
         return;
     }
-    const projectOrder = { guangha: 0, sanya: 1, aike: 2, chaozhou: 3, geren: 4 };
+    const projectOrder = { guangha: 0, sanya: 1, aike: 2, chaozhou: 3, baiyun: 4, geren: 5 };
     const sortedTasks = [...activeTasks].sort((a, b) =>
         (projectOrder[a.project] || 99) - (projectOrder[b.project] || 99)
     );
     sortedTasks.forEach(task => {
         const tr = document.createElement('tr');
         const statusInfo = statusMap[task.status] || statusMap.normal;
-        const labelMap = { guangha: '广哈', sanya: '三亚', aike: '艾科', chaozhou: '潮州', geren: '个人' };
+        const labelMap = { guangha: '广哈', sanya: '三亚', aike: '艾科', chaozhou: '潮州', baiyun: '白云公卫', geren: '个人' };
         const label = labelMap[task.project] || '';
         tr.innerHTML = `
             <td><span class="project-tag tag-${task.project}">${label}</span>${task.name}</td>
