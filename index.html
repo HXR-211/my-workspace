@@ -52,6 +52,21 @@
         .tab-content { display: none; }
         .tab-content.active { display: block; }
 
+        /* 工作页左右分栏：左日历 / 右进行中任务 */
+        .work-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+            gap: 24px;
+            align-items: start;
+        }
+        .work-col-left, .work-col-right { min-width: 0; }
+        .work-col-right .section { max-width: 100%; margin-top: 0; }
+        .work-col-right td, .work-col-right th { padding: 10px 8px; }
+        @media (max-width: 1024px) {
+            .work-layout { grid-template-columns: 1fr; }
+            .work-col-right .section { margin-top: 24px; }
+        }
+
         /* 月份切换 */
         .month-switcher {
             display: flex;
@@ -375,6 +390,9 @@
 
 <!-- ============ 工作 Tab ============ -->
 <div class="tab-content active" id="tab-work">
+<div class="work-layout">
+    <!-- 左栏：日历 -->
+    <div class="work-col-left">
     <div class="month-switcher">
         <button class="month-btn" onclick="switchMonth(-1)">◀</button>
         <div class="month-display"><span id="monthName">5月</span></div>
@@ -400,7 +418,10 @@
         <div class="weekday">周六</div>
         <div class="weekday">周日</div>
     </div>
+    </div><!-- end work-col-left -->
 
+    <!-- 右栏：进行中任务 -->
+    <div class="work-col-right">
     <div class="section">
         <div class="section-title">📋 进行中任务</div>
         <table id="taskTable">
@@ -414,6 +435,8 @@
             <tbody id="taskTableBody"></tbody>
         </table>
     </div>
+    </div><!-- end work-col-right -->
+</div><!-- end work-layout -->
 </div>
 
 <!-- ============ 记账 Tab ============ -->
@@ -794,8 +817,8 @@ let tasks = [
     { id: 1, name: "目录", project: "guangha", day: 14, month: 4, status: "done", deadline: "04.14（已完成）" },
     { id: 2, name: "剖面图", project: "guangha", day: 15, month: 4, status: "done", deadline: "04.15（已完成）" },
     { id: 3, name: "图纸提校审", project: "guangha", day: 11, month: 4, status: "done", deadline: "04.11（已完成）" },
-    { id: 4, name: "分包工作进度跟进", project: "guangha", day: 13, month: 4, status: "normal", deadline: "04.13" },
-    { id: 5, name: "模拟产值分配", project: "guangha", day: 11, month: 4, status: "normal", deadline: "04.11" },
+    { id: 4, name: "分包工作进度跟进", project: "guangha", day: 13, month: 4, status: "done", deadline: "04.13" },
+    { id: 5, name: "模拟产值分配", project: "guangha", day: 11, month: 4, status: "done", deadline: "04.11" },
     { id: 6, name: "套大样", project: "guangha", day: 14, month: 4, status: "done", deadline: "04.14（已完成）" },
     { id: 7, name: "施工图出图", project: "guangha", day: 15, month: 4, status: "done", deadline: "04.15（已完成）" },
     { id: 8, name: "1#变更是否确认下发", project: "sanya", day: 7, month: 4, status: "done", deadline: "04.7" },
@@ -803,7 +826,7 @@ let tasks = [
     { id: 10, name: "5-103节能计算提陈工", project: "sanya", day: 9, month: 4, status: "done", deadline: "04.9" },
     { id: 34, name: "跟妈妈吃饭", project: "geren", day: 12, month: 4, status: "done", deadline: "04.12（已完成）" },
     { id: 35, name: "看爷爷", project: "geren", day: 12, month: 4, status: "done", deadline: "04.12（已完成）" },
-    { id: 12, name: "正式考试", project: "geren", day: 16, month: 5, status: "normal", deadline: "05.16" },
+    { id: 12, name: "正式考试", project: "geren", day: 16, month: 5, status: "done", deadline: "05.16" },
     { id: 14, name: "初步设计提业主", project: "guangha", day: 10, month: 4, status: "done", deadline: "04.10" },
     { id: 15, name: "立面提幕墙", project: "guangha", day: 10, month: 4, status: "done", deadline: "04.10" },
     { id: 16, name: "剖面图+小剖面设计", project: "guangha", day: 10, month: 4, status: "done", deadline: "04.10" },
@@ -812,122 +835,122 @@ let tasks = [
     { id: 24, name: "每周二例会", project: "sanya", day: 21, month: 4, status: "done", deadline: "04.21（已完成）" },
     { id: 25, name: "亨妈生日", project: "geren", day: 11, month: 4, status: "done", deadline: "04.11（已完成）" },
     { id: 26, name: "妈妈生日", project: "geren", day: 14, month: 4, status: "done", deadline: "04.14（已完成）" },
-    { id: 27, name: "去衡阳（G6100/21:06）", project: "geren", day: 24, month: 4, status: "normal", deadline: "04.24" },
+    { id: 27, name: "去衡阳（G6100/21:06）", project: "geren", day: 24, month: 4, status: "done", deadline: "04.24" },
     { id: 28, name: "44号变更完成", project: "sanya", day: 19, month: 4, status: "done", deadline: "04.19（已完成）" },
     { id: 29, name: "建筑施工图整理", project: "sanya", day: 19, month: 4, status: "done", deadline: "04.19（已完成）" },
     { id: 30, name: "梳理工作", project: "guangha", day: 19, month: 4, status: "done", deadline: "04.19（已完成）" },
     { id: 31, name: "概算文件回复（第1份）", project: "guangha", day: 20, month: 4, status: "done", deadline: "04.20（已完成）" },
-    { id: 40, name: "概算文件回复（第2份）", project: "guangha", day: 21, month: 4, status: "normal", deadline: "04.21" },
+    { id: 40, name: "概算文件回复（第2份）", project: "guangha", day: 21, month: 4, status: "done", deadline: "04.21" },
     { id: 41, name: "概算文件回复（第2份）", project: "guangha", day: 22, month: 4, status: "done", deadline: "04.22（已完成）" },
-    { id: 32, name: "门窗大样", project: "guangha", day: 20, month: 4, status: "normal", deadline: "04.20" },
+    { id: 32, name: "门窗大样", project: "guangha", day: 20, month: 4, status: "done", deadline: "04.20" },
     { id: 33, name: "消防设计说明", project: "guangha", day: 19, month: 4, status: "done", deadline: "04.19（已完成）" },
-    { id: 38, name: "发5-101白图", project: "sanya", day: 20, month: 4, status: "normal", deadline: "04.20" },
-    { id: 39, name: "发建筑结构最新图", project: "sanya", day: 20, month: 4, status: "normal", deadline: "04.20" },
+    { id: 38, name: "发5-101白图", project: "sanya", day: 20, month: 4, status: "done", deadline: "04.20" },
+    { id: 39, name: "发建筑结构最新图", project: "sanya", day: 20, month: 4, status: "done", deadline: "04.20" },
     { id: 36, name: "消防科沟通", project: "guangha", day: 16, month: 4, status: "done", deadline: "04.16（已完成）" },
     { id: 37, name: "方案评审上会", project: "guangha", day: 17, month: 4, status: "done", deadline: "04.17（已完成）" },
     { id: 38, name: "上午抽血", project: "geren", day: 20, month: 4, status: "done", deadline: "04.20（已完成）" },
     { id: 39, name: "下午复诊（4:30）", project: "geren", day: 21, month: 4, status: "done", deadline: "04.21（已完成）" },
     { id: 40, name: "发三亚盖章版图纸", project: "sanya", day: 21, month: 4, status: "done", deadline: "04.21（已完成）" },
     { id: 41, name: "催1号楼盖章版图纸", project: "sanya", day: 21, month: 4, status: "done", deadline: "04.21（已完成）" },
-    { id: 42, name: "消防设计说明", project: "guangha", day: 21, month: 4, status: "normal", deadline: "04.21" },
-    { id: 43, name: "门窗大样", project: "guangha", day: 21, month: 4, status: "normal", deadline: "04.21" },
+    { id: 42, name: "消防设计说明", project: "guangha", day: 21, month: 4, status: "done", deadline: "04.21" },
+    { id: 43, name: "门窗大样", project: "guangha", day: 21, month: 4, status: "done", deadline: "04.21" },
     { id: 44, name: "发集水井图纸", project: "sanya", day: 21, month: 4, status: "done", deadline: "04.21（已完成）" },
-    { id: 45, name: "改立面", project: "guangha", day: 24, month: 4, status: "normal", deadline: "04.24" },
+    { id: 45, name: "改立面", project: "guangha", day: 24, month: 4, status: "done", deadline: "04.24" },
     { id: 46, name: "套柱子", project: "guangha", day: 23, month: 4, status: "done", deadline: "04.23（已完成）" },
-    { id: 47, name: "改雨棚", project: "guangha", day: 27, month: 4, status: "normal", deadline: "04.27" },
-    { id: 48, name: "消防设计说明", project: "guangha", day: 24, month: 4, status: "normal", deadline: "04.24" },
-    { id: 49, name: "改门", project: "sanya", day: 23, month: 4, status: "normal", deadline: "04.23" },
+    { id: 47, name: "改雨棚", project: "guangha", day: 27, month: 4, status: "done", deadline: "04.27" },
+    { id: 48, name: "消防设计说明", project: "guangha", day: 24, month: 4, status: "done", deadline: "04.24" },
+    { id: 49, name: "改门", project: "sanya", day: 23, month: 4, status: "done", deadline: "04.23" },
     { id: 50, name: "5#变更（发业主及提资AECOM）", project: "sanya", day: 5, month: 5, status: "done", deadline: "05.05（已完成）" },
-    { id: 51, name: "改图审意见", project: "guangha", day: 5, month: 5, status: "normal", deadline: "05.05" },
-    { id: 52, name: "核对墙身、楼梯及坡道", project: "guangha", day: 5, month: 5, status: "normal", deadline: "05.05" },
-    { id: 53, name: "消防设计说明", project: "guangha", day: 5, month: 5, status: "normal", deadline: "05.05" },
-    { id: 54, name: "确认调整后门五金", project: "sanya", day: 6, month: 5, status: "normal", deadline: "05.06" },
-    { id: 55, name: "确认机电变更", project: "sanya", day: 6, month: 5, status: "normal", deadline: "05.06" },
-    { id: 56, name: "确认业主需求", project: "sanya", day: 6, month: 5, status: "normal", deadline: "05.06" },
-    { id: 57, name: "门窗大样", project: "guangha", day: 6, month: 5, status: "normal", deadline: "05.06" },
-    { id: 58, name: "雨棚平面", project: "guangha", day: 6, month: 5, status: "normal", deadline: "05.06" },
-    { id: 59, name: "变更蓝图", project: "sanya", day: 6, month: 5, status: "normal", deadline: "05.06" },
+    { id: 51, name: "改图审意见", project: "guangha", day: 5, month: 5, status: "done", deadline: "05.05" },
+    { id: 52, name: "核对墙身、楼梯及坡道", project: "guangha", day: 5, month: 5, status: "done", deadline: "05.05" },
+    { id: 53, name: "消防设计说明", project: "guangha", day: 5, month: 5, status: "done", deadline: "05.05" },
+    { id: 54, name: "确认调整后门五金", project: "sanya", day: 6, month: 5, status: "done", deadline: "05.06" },
+    { id: 55, name: "确认机电变更", project: "sanya", day: 6, month: 5, status: "done", deadline: "05.06" },
+    { id: 56, name: "确认业主需求", project: "sanya", day: 6, month: 5, status: "done", deadline: "05.06" },
+    { id: 57, name: "门窗大样", project: "guangha", day: 6, month: 5, status: "done", deadline: "05.06" },
+    { id: 58, name: "雨棚平面", project: "guangha", day: 6, month: 5, status: "done", deadline: "05.06" },
+    { id: 59, name: "变更蓝图", project: "sanya", day: 6, month: 5, status: "done", deadline: "05.06" },
     { id: 60, name: "回复验收资料", project: "sanya", day: 7, month: 5, status: "done", deadline: "05.07（已完成）" },
-    { id: 61, name: "提资新平面图", project: "guangha", day: 7, month: 5, status: "normal", deadline: "05.07" },
-    { id: 62, name: "变更蓝图", project: "sanya", day: 7, month: 5, status: "normal", deadline: "05.07" },
-    { id: 63, name: "施工图抽查【CAD+PDF】", project: "guangha", day: 9, month: 6, status: "normal", deadline: "06.09" },
-    { id: 64, name: "招标补充图纸【核对目录 补无障碍专篇 消防专篇】", project: "guangha", day: 9, month: 6, status: "normal", deadline: "06.09" },
-    { id: 65, name: "盖章文件", project: "sanya", day: 9, month: 6, status: "normal", deadline: "06.09" },
-    { id: 66, name: "变更走流程", project: "sanya", day: 9, month: 6, status: "normal", deadline: "06.09" },
-    { id: 67, name: "提醒图审单位建档", project: "guangha", day: 11, month: 6, status: "normal", deadline: "06.11" },
-    { id: 68, name: "提醒图审单位建档", project: "guangha", day: 12, month: 6, status: "normal", deadline: "06.12" },
-    { id: 69, name: "上传图纸", project: "guangha", day: 18, month: 6, status: "normal", deadline: "06.18" },
+    { id: 61, name: "提资新平面图", project: "guangha", day: 7, month: 5, status: "done", deadline: "05.07" },
+    { id: 62, name: "变更蓝图", project: "sanya", day: 7, month: 5, status: "done", deadline: "05.07" },
+    { id: 63, name: "施工图抽查【CAD+PDF】", project: "guangha", day: 9, month: 6, status: "done", deadline: "06.09" },
+    { id: 64, name: "招标补充图纸【核对目录 补无障碍专篇 消防专篇】", project: "guangha", day: 9, month: 6, status: "done", deadline: "06.09" },
+    { id: 65, name: "盖章文件", project: "sanya", day: 9, month: 6, status: "done", deadline: "06.09" },
+    { id: 66, name: "变更走流程", project: "sanya", day: 9, month: 6, status: "done", deadline: "06.09" },
+    { id: 67, name: "提醒图审单位建档", project: "guangha", day: 11, month: 6, status: "done", deadline: "06.11" },
+    { id: 68, name: "提醒图审单位建档", project: "guangha", day: 12, month: 6, status: "done", deadline: "06.12" },
+    { id: 69, name: "上传图纸", project: "guangha", day: 18, month: 6, status: "done", deadline: "06.18" },
 
     // 07.13 任务（周一）
     { id: 71, name: "回复院内审查", project: "guangha", day: 13, month: 7, status: "done", deadline: "07.13（已完成）" },
     { id: 72, name: "出5-101店铺变更", project: "sanya", day: 13, month: 7, status: "done", deadline: "07.13（已完成）" },
     { id: 73, name: "寄出报建图", project: "guangha", day: 13, month: 7, status: "done", deadline: "07.13（已完成）" },
-    { id: 74, name: "内部消防会", project: "sanya", day: 14, month: 7, status: "normal", deadline: "07.14" },
-    { id: 75, name: "验收文件走流程", project: "sanya", day: 14, month: 7, status: "normal", deadline: "07.14" },
-    { id: 76, name: "盖章版变更发邮件", project: "sanya", day: 14, month: 7, status: "normal", deadline: "07.14" },
-    { id: 77, name: "变形缝研究", project: "guangha", day: 15, month: 7, status: "normal", deadline: "07.15" },
+    { id: 74, name: "内部消防会", project: "sanya", day: 14, month: 7, status: "done", deadline: "07.14" },
+    { id: 75, name: "验收文件走流程", project: "sanya", day: 14, month: 7, status: "done", deadline: "07.14" },
+    { id: 76, name: "盖章版变更发邮件", project: "sanya", day: 14, month: 7, status: "done", deadline: "07.14" },
+    { id: 77, name: "变形缝研究", project: "guangha", day: 15, month: 7, status: "done", deadline: "07.15" },
 
     // 07.20 任务（周一）
     { id: 78, name: "出变更", project: "sanya", day: 20, month: 7, status: "done", deadline: "07.20（已完成）" },
-    { id: 79, name: "回复图纸会审", project: "sanya", day: 21, month: 7, status: "normal", deadline: "07.21" },
-    { id: 80, name: "整理上线版施工图（CAD+PDF）", project: "guangha", day: 21, month: 7, status: "normal", deadline: "07.21" },
+    { id: 79, name: "回复图纸会审", project: "sanya", day: 21, month: 7, status: "done", deadline: "07.21" },
+    { id: 80, name: "整理上线版施工图（CAD+PDF）", project: "guangha", day: 21, month: 7, status: "done", deadline: "07.21" },
     // 07.21 任务（周二）
-    { id: 81, name: "打印设计文件", project: "guangha", day: 21, month: 7, status: "normal", deadline: "07.21" },
-    { id: 82, name: "雨水管包管变更", project: "sanya", day: 21, month: 7, status: "normal", deadline: "07.21" },
-    { id: 83, name: "施工交底框架搭建", project: "guangha", day: 21, month: 7, status: "normal", deadline: "07.21" },
+    { id: 81, name: "打印设计文件", project: "guangha", day: 21, month: 7, status: "done", deadline: "07.21" },
+    { id: 82, name: "雨水管包管变更", project: "sanya", day: 21, month: 7, status: "done", deadline: "07.21" },
+    { id: 83, name: "施工交底框架搭建", project: "guangha", day: 21, month: 7, status: "done", deadline: "07.21" },
     // 07.27 任务（下周一）
-    { id: 84, name: "施工交底", project: "guangha", day: 28, month: 7, status: "normal", deadline: "07.28（下午）" },
+    { id: 84, name: "施工交底", project: "guangha", day: 28, month: 7, status: "done", deadline: "07.28（下午）" },
     { id: 85, name: "内部过施工交底文件", project: "guangha", day: 27, month: 7, status: "done", deadline: "07.27（已完成）" },
-    { id: 86, name: "5#机房开洞变更", project: "sanya", day: 28, month: 7, status: "normal", deadline: "07.28" },
+    { id: 86, name: "5#机房开洞变更", project: "sanya", day: 28, month: 7, status: "done", deadline: "07.28" },
     // 07.28 任务（下周二）
-    { id: 90, name: "1#变更", project: "sanya", day: 28, month: 7, status: "normal", deadline: "07.28" },
+    { id: 90, name: "1#变更", project: "sanya", day: 28, month: 7, status: "done", deadline: "07.28" },
     // 07.29 任务（下周三）
-    { id: 89, name: "15#图纸变更", project: "sanya", day: 29, month: 7, status: "normal", deadline: "07.27-07.29" },
+    { id: 89, name: "15#图纸变更", project: "sanya", day: 29, month: 7, status: "done", deadline: "07.27-07.29" },
     // 07.26 补充工作（已完成）
     { id: 91, name: "广哈施工交底文件", project: "guangha", day: 26, month: 7, status: "done", deadline: "07.26（已完成）" },
     // 08.10 任务（周一）
-    { id: 92, name: "ISO", project: "guangha", day: 10, month: 8, status: "normal", deadline: "08.10" },
-    { id: 93, name: "变更XJ-5-57.2", project: "sanya", day: 10, month: 8, status: "normal", deadline: "08.10" },
+    { id: 92, name: "ISO", project: "guangha", day: 10, month: 8, status: "done", deadline: "08.10" },
+    { id: 93, name: "变更XJ-5-57.2", project: "sanya", day: 10, month: 8, status: "done", deadline: "08.10" },
     // 08.12 任务（周三）
-    { id: 94, name: "图纸会审125", project: "sanya", day: 12, month: 8, status: "normal", deadline: "08.12" },
-    { id: 95, name: "授权书、承诺书", project: "guangha", day: 12, month: 8, status: "normal", deadline: "08.12" },
-    { id: 96, name: "发邮件换负责人", project: "sanya", day: 10, month: 8, status: "normal", deadline: "08.10" },
+    { id: 94, name: "图纸会审125", project: "sanya", day: 12, month: 8, status: "done", deadline: "08.12" },
+    { id: 95, name: "授权书、承诺书", project: "guangha", day: 12, month: 8, status: "done", deadline: "08.12" },
+    { id: 96, name: "发邮件换负责人", project: "sanya", day: 10, month: 8, status: "done", deadline: "08.10" },
     // 08.08 个人记录
     { id: 97, name: "带区回家吃饭", project: "geren", day: 8, month: 8, status: "done", deadline: "08.08（已完成）" },
     // 09.16 任务（周三）
     { id: 98, name: "艾科项目方案审查文件", project: "aike", day: 16, month: 9, status: "done", deadline: "09.16（已完成）" },
-    { id: 99, name: "艾科标高、面层、设备研究", project: "aike", day: 16, month: 9, status: "normal", deadline: "09.16" },
-    { id: 102, name: "五金变更", project: "sanya", day: 16, month: 9, status: "normal", deadline: "09.16" },
-    { id: 103, name: "13#反坎", project: "sanya", day: 16, month: 9, status: "normal", deadline: "09.16" },
-    { id: 104, name: "15#五金", project: "sanya", day: 16, month: 9, status: "normal", deadline: "09.16" },
-    { id: 105, name: "显示器维修", project: "geren", day: 16, month: 9, status: "normal", deadline: "09.16" },
+    { id: 99, name: "艾科标高、面层、设备研究", project: "aike", day: 16, month: 9, status: "done", deadline: "09.16" },
+    { id: 102, name: "五金变更", project: "sanya", day: 16, month: 9, status: "done", deadline: "09.16" },
+    { id: 103, name: "13#反坎", project: "sanya", day: 16, month: 9, status: "done", deadline: "09.16" },
+    { id: 104, name: "15#五金", project: "sanya", day: 16, month: 9, status: "done", deadline: "09.16" },
+    { id: 105, name: "显示器维修", project: "geren", day: 16, month: 9, status: "done", deadline: "09.16" },
     // 09.23 任务（下周三）
-    { id: 106, name: "芭蕾试课（中午）", project: "geren", day: 23, month: 9, status: "normal", deadline: "09.23" },
+    { id: 106, name: "芭蕾试课（中午）", project: "geren", day: 23, month: 9, status: "done", deadline: "09.23" },
     // 09.20 任务（周日）
-    { id: 107, name: "总图深化（22日完成报建通提交技术审查）", project: "aike", day: 20, month: 9, status: "normal", deadline: "09.20" },
-    { id: 108, name: "完成北地块机房布置", project: "chaozhou", day: 20, month: 9, status: "normal", deadline: "09.20" },
+    { id: 107, name: "总图深化（22日完成报建通提交技术审查）", project: "aike", day: 20, month: 9, status: "done", deadline: "09.20" },
+    { id: 108, name: "完成北地块机房布置", project: "chaozhou", day: 20, month: 9, status: "done", deadline: "09.20" },
     // 艾科未来计划节点
-    { id: 109, name: "提资3#平面及总图", project: "aike", day: 9, month: 10, status: "normal", deadline: "10.09" },
-    { id: 110, name: "机电互提完成", project: "aike", day: 12, month: 10, status: "normal", deadline: "10.12" },
-    { id: 111, name: "完成图纸线下送审", project: "aike", day: 30, month: 10, status: "normal", deadline: "10.30" },
-    { id: 112, name: "完成校审", project: "aike", day: 3, month: 11, status: "normal", deadline: "11.03" },
-    { id: 113, name: "施工图上线", project: "aike", day: 15, month: 11, status: "normal", deadline: "11.15" },
-    { id: 114, name: "图纸交付", project: "aike", day: 22, month: 11, status: "normal", deadline: "11.22" },
+    { id: 109, name: "提资3#平面及总图", project: "aike", day: 9, month: 10, status: "done", deadline: "10.09" },
+    { id: 110, name: "机电互提完成", project: "aike", day: 12, month: 10, status: "done", deadline: "10.12" },
+    { id: 111, name: "完成图纸线下送审", project: "aike", day: 30, month: 10, status: "done", deadline: "10.30" },
+    { id: 112, name: "完成校审", project: "aike", day: 3, month: 11, status: "done", deadline: "11.03" },
+    { id: 113, name: "施工图上线", project: "aike", day: 15, month: 11, status: "done", deadline: "11.15" },
+    { id: 114, name: "图纸交付", project: "aike", day: 22, month: 11, status: "done", deadline: "11.22" },
     // 11.30 任务（周一）
     { id: 115, name: "发电子版变更", project: "sanya", day: 30, month: 11, status: "done", deadline: "11.30（已完成）" },
     { id: 116, name: "总图改意见", project: "aike", day: 30, month: 11, status: "done", deadline: "11.30（已完成）" },
-    { id: 117, name: "总图上线", project: "aike", day: 1, month: 12, status: "normal", deadline: "12.01" },
+    { id: 117, name: "总图上线", project: "aike", day: 1, month: 12, status: "done", deadline: "12.01" },
     { id: 118, name: "发邮件", project: "baiyun", day: 30, month: 11, status: "done", deadline: "11.30（已完成）" },
     { id: 119, name: "打变更（已填单）", project: "sanya", day: 30, month: 11, status: "done", deadline: "11.30（已完成）" },
     // 12.02 任务（周三）
-    { id: 120, name: "深化图盖章", project: "baiyun", day: 2, month: 12, status: "normal", deadline: "12.02（早上）" },
-    { id: 121, name: "概算蓝图", project: "baiyun", day: 3, month: 12, status: "normal", deadline: "12.02-12.03" },
+    { id: 120, name: "深化图盖章", project: "baiyun", day: 2, month: 12, status: "done", deadline: "12.02（早上）" },
+    { id: 121, name: "概算蓝图", project: "baiyun", day: 3, month: 12, status: "done", deadline: "12.02-12.03" },
     // 12.15 任务（周二）
-    { id: 122, name: "广哈项目部开会", project: "guangha", day: 15, month: 12, status: "normal", deadline: "12.15" },
-    { id: 123, name: "艾科3#意见回复", project: "aike", day: 15, month: 12, status: "normal", deadline: "12.15" },
-    { id: 124, name: "深化图盖章", project: "baiyun", day: 15, month: 12, status: "normal", deadline: "12.15" },
-    { id: 125, name: "总图", project: "chaozhou", day: 15, month: 12, status: "normal", deadline: "12.15" },
-    { id: 126, name: "屋面防护邮件回复", project: "sanya", day: 15, month: 12, status: "normal", deadline: "12.15" }
+    { id: 122, name: "广哈项目部开会", project: "guangha", day: 15, month: 12, status: "done", deadline: "12.15" },
+    { id: 123, name: "艾科3#意见回复", project: "aike", day: 15, month: 12, status: "done", deadline: "12.15" },
+    { id: 124, name: "深化图盖章", project: "baiyun", day: 15, month: 12, status: "done", deadline: "12.15" },
+    { id: 125, name: "总图", project: "chaozhou", day: 15, month: 12, status: "done", deadline: "12.15" },
+    { id: 126, name: "屋面防护邮件回复", project: "sanya", day: 15, month: 12, status: "done", deadline: "12.15" }
 ];
 
 // 状态映射
